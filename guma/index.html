@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>구마티콘</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="강아지 구마 이모티콘 32종. 누르면 바로 복사하거나 보내요.">
+<meta name="theme-color" content="#7a1c33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="구마티콘">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:Jua;src:url(jua-ko.woff2);unicode-range:U+1100-11FF,U+3130-318F,U+AC00-D7A3}
+@font-face{font-family:Jua;src:url(jua-en.woff2);unicode-range:U+20-7E}
+:root{color-scheme:light dark;--skin:#7a1c33;--skin2:#5d1226;--bg:light-dark(#ffcb45,#2b0d17);--ink:light-dark(#3d0b19,#ffe9b8);--card:light-dark(#ffdc7d,#421624);--on:#fff}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;display:flex;flex-direction:column;overflow:hidden;word-break:keep-all}
+button,input{font:inherit;color:inherit;border:0;background:none}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--skin);color:var(--on);padding:calc(env(safe-area-inset-top) + 12px) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.top{display:flex;align-items:center;gap:12px;max-width:1100px;margin:auto}
+h1{font:400 30px/1.05 Jua,sans-serif;margin:0;flex:none}
+#q{flex:1;height:44px;border-radius:22px;background:var(--skin2);padding:0 18px;color:#fff;font-size:16px;-webkit-appearance:none;appearance:none}
+#q::placeholder{color:#e9b9c5}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:1100px;margin:8px auto 0}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;height:46px;padding:0 14px;font:400 18px Jua,sans-serif;color:#f3cbd5;border-radius:14px 14px 0 0}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+
+main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px max(12px,env(safe-area-inset-right)) 20px max(12px,env(safe-area-inset-left))}
+main>*{max-width:1100px;margin-inline:auto}
+h2{font:400 18px Jua,sans-serif;margin:6px auto 8px;padding-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(30%,104px),1fr));gap:8px;margin-bottom:18px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}}
+.c{position:relative;background:var(--card);border-radius:18px}
+.s{display:block;width:100%;padding:6px;border-radius:18px;transition:transform .12s;-webkit-touch-callout:default}
+.s:active{transform:scale(.92)}
+.s img{display:block;width:100%;height:auto;aspect-ratio:1}
+.f{position:absolute;top:-2px;right:-2px;width:44px;height:44px;display:grid;place-items:center}
+.f svg{width:20px;height:20px;fill:light-dark(#fff8,#fff2);stroke:var(--ink);stroke-width:1.6}
+.f[aria-pressed=true] svg{fill:#d81e3f;stroke:#d81e3f}
+.empty{text-align:center;padding:24px 16px}
+.empty img{width:170px;display:block;margin:0 auto 6px}
+.empty p{margin:0 auto;max-width:22em}
+
+#tip{background:var(--skin);color:#fff;border-radius:18px;padding:14px 8px 14px 18px;display:flex;gap:8px;align-items:center;margin-bottom:14px;font-size:15px}
+#tip b{font:400 18px Jua,sans-serif;display:block}
+#tip div{flex:1}
+#tip button{flex:none;width:44px;height:44px;font-size:22px}
+
+footer{background:var(--skin);color:#fff;padding:10px max(16px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 10px) max(16px,env(safe-area-inset-left))}
+.bar{max-width:1100px;margin:auto;display:flex;gap:10px}
+.seg{display:flex;flex:1;background:var(--skin2);border-radius:16px;padding:4px}
+.seg button{flex:1;height:44px;border-radius:12px;font:400 17px Jua,sans-serif;color:#f3cbd5;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#ffcb45;color:#3d0b19}
+.seg.sm{flex:1.35}
+@media(max-width:360px){.seg button{font-size:15px}}
+@media(min-width:700px){.bar{justify-content:center}.seg,.seg.sm{flex:0 1 260px}}
+
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translate(-50%,20px);background:#fff;color:#3d0b19;border-radius:20px;padding:8px 20px 8px 8px;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 32px);opacity:0;pointer-events:none;transition:.18s;box-shadow:0 6px 0 #0003;font-size:15px}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast img{width:60px;height:60px;flex:none}
+#toast b{display:block;font:400 18px/1.2 Jua,sans-serif}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1>구마티콘</h1><input id="q" type="search" placeholder="고마워, 퇴근, 화남" aria-label="이모티콘 찾기" autocomplete="off" enterkeyhint="search"></div>
+  <nav id="tabs" role="tablist" aria-label="분류"></nav>
+</header>
+<main id="main">
+  <div id="tip" hidden><div><b>홈 화면에 넣어 두세요</b><span id="tipt"></span></div><button id="tipx" aria-label="안내 닫기">×</button></div>
+  <div id="list"></div>
+</main>
+<footer><div class="bar">
+  <div class="seg" role="group" aria-label="누르면 할 일"><button data-m="share">보내기</button><button data-m="copy">복사</button></div>
+  <div class="seg sm" role="group" aria-label="배경"><button data-b="clear">투명 배경</button><button data-b="white">흰 배경</button></div>
+</div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const D=[
+['인사','ㅎㅇ구마','안녕 하이 반가워 인사'],['인사','가보자구마','가자 출발 시작 파이팅 화이팅'],['인사','출근했구마...','출근 회사 피곤 월요일'],['인사','칼퇴하겠구마','퇴근 칼퇴 끝 신남'],['인사','막나귀구마','귀찮아 집콕 이불 쉬자'],['인사','라을라~ 졸리구마','졸려 하품 피곤 잠'],['인사','갓생 살겠구마','운동 열심히 아침 다짐'],['인사','굿밤이구마','잘자 굿나잇 밤 잠'],
+['감사·사과','압도적 감사구마','고마워 감사 땡큐 절'],['감사·사과','그저 빛이구마','최고 감탄 고마워 빛'],['감사·사과','덕분에 살았구마','고마워 감사 살았다 눈물'],['감사·사과','내 고구마 받으라구마','선물 고마워 감사 고구마'],['감사·사과','내가 죄인이구마','미안 죄송 사과 반성'],['감사·사과','한 번만 봐주구마','미안 부탁 제발 용서'],['감사·사과','할 말이 없구마','민망 부끄 미안 창피'],['감사·사과','화 풀라구마','미안 화해 사과 화남'],
+['응원','중꺾구마','파이팅 화이팅 힘내 의지'],['응원','오히려 좋구마','긍정 좋아 비 괜찮아'],['응원','폼 미쳤구마','대박 최고 박수 잘했어 축하'],['응원','럭키비키구마','행운 좋아 축하 합격'],['응원','억까구마','억울 화남 짜증'],['응원','기대컨 하구마','명상 차분 기대 진정'],['응원','현타 왔구마','우울 지침 허무 슬픔'],['응원','토닥토닥이구마','위로 괜찮아 힘내'],
+['대답','ㅇㅋ구마','오케이 알겠어 네 좋아 확인'],['대답','ㅇㅈ하구마','인정 맞아 동의 끄덕'],['대답','야르하구마','신나 좋아 야호 축하'],['대답','월급날 야호구마','돈 월급 신나 부자'],['대답','완내스구마','사랑 하트 좋아 반함'],['대답','킹받구마','화남 짜증 열받'],['대답','너 T구마?','의심 흥 공감 삐짐'],['대답','텅장이구마','돈 거지 가난 슬픔 눈물']
+].map((a,i)=>({id:String(i+1).padStart(2,'0'),c:a[0],t:a[1],k:a[2]}));
+const $=s=>document.querySelector(s),LS={get(k,d){try{return JSON.parse(localStorage.getItem('guma.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('guma.'+k,JSON.stringify(v))}catch{}}};
+const touch=matchMedia('(pointer:coarse)').matches;
+const probe=new File([new Uint8Array(1)],'a.png',{type:'image/png'});
+const canShare=!!(navigator.canShare&&navigator.canShare({files:[probe]}));
+let fav=LS.get('fav',[]),rec=LS.get('rec',[]),mode=LS.get('mode',touch&&canShare?'share':'copy'),bg=LS.get('bg','clear'),tab='전체',tt;
+if(!canShare)mode='copy';
+const TABS=['전체','즐겨찾기','인사','감사·사과','응원','대답'];
+const find=id=>D.find(x=>x.id===id);
+
+/* image data, kept in memory so a tap acts at once */
+const raw={},white={};
+const load=id=>raw[id]??=fetch(id+'.png').then(r=>{if(!r.ok)throw Error(r.status);return r.blob()}).then(b=>b.type==='image/png'?b:new Blob([b],{type:'image/png'})).catch(e=>{delete raw[id];throw e});
+const onWhite=id=>white[id]??=load(id).then(b=>new Promise((ok,no)=>{const u=URL.createObjectURL(b),m=new Image;m.onload=()=>{const c=document.createElement('canvas');c.width=c.height=m.width;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(m,0,0);URL.revokeObjectURL(u);c.toBlob(o=>o?ok(o):no(Error('canvas')),'image/png')};m.onerror=no;m.src=u})).catch(e=>{delete white[id];throw e});
+const blob=id=>bg==='white'?onWhite(id):load(id);
+const warm=async()=>{for(const x of D)try{await blob(x.id)}catch{}};
+
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.4A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 9.5 1.8c0 3.6-2.5 7.1-9.5 12.1z"/></svg>';
+const card=x=>`<div class="c"><button class="s" data-id="${x.id}" aria-label="${x.t}"><img src="${x.id}.png" alt="" width="540" height="540" decoding="async" draggable="${!touch}"></button><button class="f" data-f="${x.id}" aria-pressed="${fav.includes(x.id)}" aria-label="${x.t} 즐겨찾기">${HEART}</button></div>`;
+const sec=(h,a)=>a.length?`<h2>${h}</h2><div class="grid">${a.map(card).join('')}</div>`:'';
+const empty=(id,p)=>`<div class="empty"><img src="${id}.png" alt=""><p>${p}</p></div>`;
+function draw(){
+  $('#tabs').innerHTML=TABS.map(t=>`<button role="tab" data-t="${t}" aria-selected="${t===tab}">${t}</button>`).join('');
+  const q=$('#q').value.trim().toLowerCase();let h='';
+  if(q){const a=D.filter(x=>(x.t+' '+x.k+' '+x.c).toLowerCase().replace(/\s/g,'').includes(q.replace(/\s/g,'')));h=sec('찾은 구마 '+a.length+'개',a)||empty('15','찾는 말이 없구마. 고마워, 미안, 퇴근, 축하처럼 짧게 찾아보세요.')}
+  else if(tab==='전체'){const cs=TABS.slice(2);h=sec('최근에 쓴 구마',rec.slice(0,touch?3:6).map(find).filter(Boolean))+cs.map(c=>sec(c,D.filter(x=>x.c===c))).join('')}
+  else if(tab==='즐겨찾기'){h=sec('즐겨찾기',fav.map(find).filter(Boolean))||empty('12','하트를 누르면 자주 쓰는 구마가 여기에 모여요.')}
+  else h=sec(tab,D.filter(x=>x.c===tab));
+  $('#list').innerHTML=h;
+}
+function seg(){for(const b of document.querySelectorAll('[data-m]')){b.setAttribute('aria-pressed',b.dataset.m===mode);if(b.dataset.m==='share')b.hidden=!canShare}
+  for(const b of document.querySelectorAll('[data-b]'))b.setAttribute('aria-pressed',b.dataset.b===bg)}
+function toast(id,b,s){const e=$('#toast');e.innerHTML=`<img src="${id}.png" alt=""><span><b>${b}</b>${s}</span>`;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
+function used(id){rec=[id,...rec.filter(x=>x!==id)].slice(0,12);LS.set('rec',rec)}
+
+async function copy(x){
+  try{
+    if(!navigator.clipboard?.write||!window.ClipboardItem)throw Error('nocopy');
+    await navigator.clipboard.write([new ClipboardItem({'image/png':blob(x.id)})]);
+    used(x.id);toast(x.id,'복사했구마',touch?'대화창을 길게 눌러 붙여넣으세요':'대화창에 붙여넣으세요 (⌘V, Ctrl+V)');
+  }catch(e){toast(x.id,'복사가 안 되는구마',canShare?'아래에서 보내기로 바꿔 주세요':'그림을 길게 눌러 저장해 주세요')}
+}
+async function share(x){
+  try{
+    const f=new File([await blob(x.id)],'guma-'+x.id+'.png',{type:'image/png'});
+    await navigator.share({files:[f]});used(x.id);
+  }catch(e){if(e.name!=='AbortError')toast(x.id,'한 번 더 눌러 주세요','그림을 준비하는 중이었구마')}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.id){const x=find(d.id);mode==='share'?share(x):copy(x)}
+  else if(d.f){fav=fav.includes(d.f)?fav.filter(x=>x!==d.f):[...fav,d.f];LS.set('fav',fav);if(tab==='즐겨찾기'&&!$('#q').value)draw();else for(const n of document.querySelectorAll(`[data-f="${d.f}"]`))n.setAttribute('aria-pressed',fav.includes(d.f))}
+  else if(d.t){tab=d.t;$('#q').value='';draw();$('#main').scrollTop=0;$('#tabs [aria-selected=true]').scrollIntoView({inline:'center',block:'nearest'})}
+  else if(d.m){mode=d.m;LS.set('mode',mode);seg()}
+  else if(d.b){bg=d.b;LS.set('bg',bg);seg();warm()}
+  else if(b.id==='tipx'){$('#tip').hidden=true;LS.set('tip',1)}
+});
+$('#q').addEventListener('input',draw);
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('#q').value&&tab==='전체')draw()});
+
+const alone=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+if(!alone&&!LS.get('tip',0)){
+  const ios=/iPhone|iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),mac=/Mac/.test(navigator.platform);
+  $('#tipt').textContent=ios?'사파리 공유 버튼 → 홈 화면에 추가':touch?'크롬 메뉴(⋮) → 홈 화면에 추가':mac?'사파리 파일 메뉴 → Dock에 추가':'주소창 오른쪽의 설치 버튼을 누르세요';
+  $('#tip').hidden=false;
+}
+seg();draw();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+addEventListener('load',()=>setTimeout(warm,300));
+}
+</script>
+</body>
+</html>
