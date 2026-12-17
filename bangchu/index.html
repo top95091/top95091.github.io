@@ -201,7 +201,13 @@ $('#lock').addEventListener('submit',async e=>{e.preventDefault();
   try{const p=keyOf(await navigator.clipboard.readText());if(!p)throw 0;const b=await unlock(p);LS.set('pw',p);history.replaceState(null,'','?k='+p);await open(b)}
   catch{$('#pwm').textContent='카톡으로 받은 주소를 먼저 복사한 뒤 다시 눌러 주세요.'}});
 seg();start();
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* when a newer version arrives, show it at once instead of on the next visit */
+if('serviceWorker'in navigator&&location.protocol.startsWith('http')){
+  const S=navigator.serviceWorker;let had=!!S.controller;
+  S.addEventListener('controllerchange',()=>{if(had)location.reload();had=true});
+  const up=()=>S.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
+  up();document.addEventListener('visibilitychange',()=>{if(!document.hidden)up()});
+}
 }
 </script>
 </body>
