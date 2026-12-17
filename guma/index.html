@@ -5,7 +5,7 @@
 <title>구마티콘</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="description" content="강아지 구마 이모티콘 41종. 누르면 바로 복사하거나 보내요.">
+<meta name="description" content="강아지 구마 이모티콘 42종. 누르면 바로 복사하거나 보내요.">
 <meta name="theme-color" content="#7a1c33">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="구마티콘">
@@ -96,7 +96,8 @@ const D=[
 ['대답','씹는구마','읽씹 안읽씹 씹다 답장 무시 서운 삐짐 화남'],['인사','오늘 약속 맞구마?','약속 확인 오늘 만나 시간 일정 달력'],
 ['대답','지랄 꽤나 하는구마','욕 한심 비웃음 어이없음 호들갑'],['대답','염병하는구마','욕 어이없음 질색 짜증 황당'],['대답','내가 알아서 하구마','간섭 잔소리 신경꺼 자신감 혼자 도도'],
 ['인사','밥 챙겨먹구마','밥 식사 점심 저녁 아침 끼니 챙겨 걱정 배고파'],
-['대답','확인했구마!','확인 오케이 네 알겠어 체크 경례 봤어 접수'],['대답','GO! 구마','고 가자 go 오케이 좋아 진행 출발 시작'],['응원','돈 벌었구마!','돈 부자 운 행운 럭키 대박 축하 이득']
+['대답','확인했구마!','확인 오케이 네 알겠어 체크 경례 봤어 접수'],['대답','GO! 구마','고 가자 go 오케이 좋아 진행 출발 시작'],['응원','돈 벌었구마!','돈 부자 운 행운 럭키 대박 축하 이득'],
+['인사','운동 잘 다녀왔구마','운동 산책 다녀왔어 갔다왔어 도착 귀가 집 헬스 걷기 땀']
 ].map((a,i)=>({id:String(i+1).padStart(2,'0'),c:a[0],t:a[1],k:a[2]}));
 const $=s=>document.querySelector(s),LS={get(k,d){try{return JSON.parse(localStorage.getItem('guma.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('guma.'+k,JSON.stringify(v))}catch{}}};
 const touch=matchMedia('(pointer:coarse)').matches;
