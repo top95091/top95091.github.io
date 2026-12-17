@@ -41,7 +41,6 @@ nav button[aria-selected=true] span{background:#ffd43b;color:#16332a}
 #lock{position:fixed;inset:0;z-index:9;background:var(--skin);color:#fff;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center}
 #lock img{width:132px;height:132px;border-radius:30px}
 #lock h1{font-size:40px}#lock p{margin:0;min-height:1.5em;max-width:20em}
-#lock input{width:min(280px,80vw);height:52px;border-radius:26px;background:#fff;color:#16332a;text-align:center;font-size:18px;padding:0 20px;-webkit-appearance:none;appearance:none}
 #lock button{width:min(280px,80vw);height:52px;border-radius:26px;background:#ffd43b;color:#16332a;font:400 21px Jua,sans-serif}
 #big{position:fixed;inset:0;z-index:8;background:#000a;display:grid;place-content:center;justify-items:center;gap:12px;padding:20px}
 #big img{width:min(84vw,420px);border-radius:26px;background:#fff;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
@@ -85,7 +84,7 @@ footer{background:var(--skin);color:#fff;padding:10px max(16px,env(safe-area-ins
 </style>
 </head>
 <body>
-<form id="lock" hidden><img src="icon-192.png" alt=""><h1>방추패티콘</h1><p id="pwm" role="status">받은 주소를 통째로 눌러 열어 주세요.</p><input id="pw" type="text" placeholder="받은 주소 붙여넣기" aria-label="받은 주소 붙여넣기" autocapitalize="off" autocorrect="off" autocomplete="off"><button>열기</button></form>
+<form id="lock" hidden><img src="icon-192.png" alt=""><h1>방추패티콘</h1><p id="pwm" role="status">잠깐만요, 여는 중이에요.</p><button id="pst" hidden>받은 주소 붙여넣기</button></form>
 <header>
   <div class="top"><h1>방추패티콘</h1><input id="q" type="search" placeholder="비, 당구, 고마워" aria-label="이모티콘 찾기" autocomplete="off" enterkeyhint="search"></div>
   <nav id="tabs" role="tablist" aria-label="친구별 보기"></nav>
@@ -189,17 +188,18 @@ async function unlock(pw){
 const ios=/iPhone|iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const keyOf=t=>(t.match(/k=([a-z0-9-]+)/i)?.[1]||'').toLowerCase();
 async function start(){
-  for(const pw of new Set([keyOf(location.hash),LS.get('pw','')]))if(pw)try{
+  for(const pw of new Set([keyOf(location.search+location.hash),LS.get('pw','')]))if(pw)try{
     const b=await unlock(pw);LS.set('pw',pw);
     /* keep the key in the address, so that the home-screen icon opens by itself */
-    if(keyOf(location.hash)!==pw)history.replaceState(null,'','#k='+pw);
-    if(!ios){const m=document.createElement('link'),u=location.origin+location.pathname;m.rel='manifest';m.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify({name:'방추패티콘',short_name:'방추패티콘',lang:'ko',id:u,start_url:u+'#k='+pw,scope:u,display:'standalone',background_color:'#0b6b4b',theme_color:'#0b6b4b',icons:[[192,'icon-192.png'],[512,'icon-512.png'],[512,'icon-mask.png','maskable']].map(([z,f,p])=>({src:u+f,sizes:z+'x'+z,type:'image/png',...(p&&{purpose:p})}))}));document.head.append(m)}
+    if(keyOf(location.search)!==pw)history.replaceState(null,'','?k='+pw);
+    if(!ios){const m=document.createElement('link'),u=location.origin+location.pathname;m.rel='manifest';m.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify({name:'방추패티콘',short_name:'방추패티콘',lang:'ko',id:u,start_url:u+'?k='+pw,scope:u,display:'standalone',background_color:'#0b6b4b',theme_color:'#0b6b4b',icons:[[192,'icon-192.png'],[512,'icon-512.png'],[512,'icon-mask.png','maskable']].map(([z,f,p])=>({src:u+f,sizes:z+'x'+z,type:'image/png',...(p&&{purpose:p})}))}));document.head.append(m)}
     return await open(b);
   }catch{}
-  $('#lock').hidden=false;
+  $('#lock').hidden=false;$('#pst').hidden=false;$('#pwm').textContent='카톡으로 받은 주소를 누르면 바로 열려요.';
 }
-$('#lock').addEventListener('submit',async e=>{e.preventDefault();const v=$('#pw').value.trim(),p=keyOf(v)||v.toLowerCase();if(!p)return;$('#pwm').textContent='여는 중...';
-  try{const b=await unlock(p);LS.set('pw',p);history.replaceState(null,'','#k='+p);$('#pw').blur();await open(b)}catch(x){$('#pwm').textContent=x.name==='OperationError'?'주소가 끝까지 복사됐는지 확인해 주세요.':'인터넷 연결을 확인해 주세요.'}});
+$('#lock').addEventListener('submit',async e=>{e.preventDefault();
+  try{const p=keyOf(await navigator.clipboard.readText());if(!p)throw 0;const b=await unlock(p);LS.set('pw',p);history.replaceState(null,'','?k='+p);await open(b)}
+  catch{$('#pwm').textContent='카톡으로 받은 주소를 먼저 복사한 뒤 다시 눌러 주세요.'}});
 seg();start();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
