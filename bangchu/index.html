@@ -5,11 +5,12 @@
 <title>방추패티콘</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="description" content="우리끼리 쓰는 이모티콘. 받은 주소로 열어요.">
+<meta name="description" content="우리끼리 쓰는 이모티콘. 누르면 바로 보내요.">
 <meta name="theme-color" content="#0b6b4b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="방추패티콘">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <style>
@@ -17,7 +18,8 @@
 @font-face{font-family:Jua;src:url(jua-en.woff2);unicode-range:U+20-7E}
 :root{color-scheme:light dark;--skin:#0b6b4b;--skin2:#075038;--bg:light-dark(#fff3d6,#08271d);--ink:light-dark(#16332a,#ffeecb);--card:light-dark(#ffffff,#12402f);--on:#fff}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
+html{height:100%;background:var(--skin)}body{height:100%}
+@media(display-mode:standalone){html,body{height:100vh}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;display:flex;flex-direction:column;overflow:hidden;word-break:keep-all}
 button,input{font:inherit;color:inherit;border:0;background:none}
 button{cursor:pointer;touch-action:manipulation}
@@ -84,7 +86,7 @@ footer{background:var(--skin);color:#fff;padding:10px max(16px,env(safe-area-ins
 </style>
 </head>
 <body>
-<form id="lock" hidden><img src="icon-192.png" alt=""><h1>방추패티콘</h1><p id="pwm" role="status">잠깐만요, 여는 중이에요.</p><button id="pst" hidden>받은 주소 붙여넣기</button></form>
+<div id="lock" hidden><img src="icon-192.png" alt=""><h1>방추패티콘</h1><p>인터넷 연결을 확인하고 다시 열어 주세요.</p><button id="again">다시 열기</button></div>
 <header>
   <div class="top"><h1>방추패티콘</h1><input id="q" type="search" placeholder="비, 당구, 고마워" aria-label="이모티콘 찾기" autocomplete="off" enterkeyhint="search"></div>
   <nav id="tabs" role="tablist" aria-label="친구별 보기"></nav>
@@ -173,7 +175,7 @@ if(!alone&&!LS.get('tip',0)){
   $('#tipt').textContent=ios?'사파리 공유 버튼 → 홈 화면에 추가':touch?'크롬 메뉴(⋮) → 홈 화면에 추가':mac?'사파리 파일 메뉴 → Dock에 추가':'주소창 오른쪽의 설치 버튼을 누르세요';
   $('#tip').hidden=false;
 }
-/* the pictures are locked: pack.bin opens only with the password */
+/* the pictures are locked: pack.bin keeps them out of image search */
 async function open(buf){
   const n=new DataView(buf).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,n)));let o=4+n;
   const ids=[...h.items.map(x=>x.id),...h.faces.map(x=>x.id)];
@@ -181,25 +183,15 @@ async function open(buf){
   D=h.items;F=h.faces;$('#lock').hidden=true;seg();draw();setTimeout(warm,300);
 }
 async function unlock(pw){
-  const b=await (await fetch('pack.bin')).arrayBuffer(),k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
-  const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b.slice(0,16),iterations:600000},k,{name:'AES-GCM',length:256},false,['decrypt']);
+  const b=await (await fetch('pack.bin?v=8')).arrayBuffer(),k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b.slice(0,16),iterations:1000},k,{name:'AES-GCM',length:256},false,['decrypt']);
   return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},key,b.slice(28));
 }
-const ios=/iPhone|iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const keyOf=t=>(t.match(/k=([a-z0-9-]+)/i)?.[1]||'').toLowerCase();
 async function start(){
-  for(const pw of new Set([keyOf(location.search+location.hash),LS.get('pw','')]))if(pw)try{
-    const b=await unlock(pw);LS.set('pw',pw);
-    /* keep the key in the address, so that the home-screen icon opens by itself */
-    if(keyOf(location.search)!==pw)history.replaceState(null,'','?k='+pw);
-    if(!ios){const m=document.createElement('link'),u=location.origin+location.pathname;m.rel='manifest';m.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify({name:'방추패티콘',short_name:'방추패티콘',lang:'ko',id:u,start_url:u+'?k='+pw,scope:u,display:'standalone',background_color:'#0b6b4b',theme_color:'#0b6b4b',icons:[[192,'icon-192.png'],[512,'icon-512.png'],[512,'icon-mask.png','maskable']].map(([z,f,p])=>({src:u+f,sizes:z+'x'+z,type:'image/png',...(p&&{purpose:p})}))}));document.head.append(m)}
-    return await open(b);
-  }catch{}
-  $('#lock').hidden=false;$('#pst').hidden=false;$('#pwm').textContent='카톡으로 받은 주소를 누르면 바로 열려요.';
+  if(location.search||location.hash)history.replaceState(null,'',location.pathname);
+  try{await open(await unlock('chutae-2v3t9-4k6vq'))}catch{$('#lock').hidden=false}
 }
-$('#lock').addEventListener('submit',async e=>{e.preventDefault();
-  try{const p=keyOf(await navigator.clipboard.readText());if(!p)throw 0;const b=await unlock(p);LS.set('pw',p);history.replaceState(null,'','?k='+p);await open(b)}
-  catch{$('#pwm').textContent='카톡으로 받은 주소를 먼저 복사한 뒤 다시 눌러 주세요.'}});
+$('#again').addEventListener('click',()=>location.reload());
 seg();start();
 /* when a newer version arrives, show it at once instead of on the next visit */
 if('serviceWorker'in navigator&&location.protocol.startsWith('http')){
