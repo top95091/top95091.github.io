@@ -83,6 +83,9 @@ footer{background:var(--skin);color:#fff;padding:10px max(16px,env(safe-area-ins
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #toast img{width:60px;height:60px;flex:none}
 #toast b{display:block;font:400 18px/1.2 Jua,sans-serif}
+#req{display:flex;flex-direction:column;align-items:center;gap:2px;max-width:420px;margin:8px auto 28px;padding:14px 18px;border-radius:18px;background:var(--skin);color:#fff;text-decoration:none;text-align:center;font:400 19px/1.2 Jua,sans-serif;box-shadow:0 2px 8px #0002}
+#req small{font:13px/1.4 -apple-system,"Apple SD Gothic Neo",sans-serif;color:#cfe9dd}
+#req:active{transform:scale(.98)}
 </style>
 </head>
 <body>
@@ -94,6 +97,7 @@ footer{background:var(--skin);color:#fff;padding:10px max(16px,env(safe-area-ins
 <main id="main">
   <div id="tip" hidden><div><b>홈 화면에 넣어 두세요</b><span id="tipt"></span></div><button id="tipx" aria-label="안내 닫기">×</button></div>
   <div id="list"></div>
+  <a id="req" href="https://kiwi-eocursor-cbb.notion.site/43a5b2bdf7b481dc86e1e9ec64e73405?pvs=105" target="_blank" rel="noopener">📮 개발자에게 업데이트 요청<small>사진과 원하는 문구를 보내 주세요</small></a>
 </main>
 <footer><div class="bar">
   <div class="seg" role="group" aria-label="누르면 할 일"><button data-m="share">보내기</button><button data-m="copy">복사</button></div>
@@ -183,7 +187,7 @@ async function open(buf){
   D=h.items;F=h.faces;$('#lock').hidden=true;seg();draw();setTimeout(warm,300);
 }
 async function unlock(pw){
-  const b=await new Blob(await Promise.all(['pack.bin?v=43','pack2.bin?v=43','pack3.bin?v=43','pack4.bin?v=43'].map(async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.arrayBuffer()}))).arrayBuffer(),k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  const b=await new Blob(await Promise.all(['pack.bin?v=44','pack2.bin?v=44','pack3.bin?v=44','pack4.bin?v=44'].map(async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.arrayBuffer()}))).arrayBuffer(),k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b.slice(0,16),iterations:1000},k,{name:'AES-GCM',length:256},false,['decrypt']);
   return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},key,b.slice(28));
 }
