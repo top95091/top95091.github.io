@@ -1,6 +1,6 @@
 // 방추패티콘: 한 번 열면 인터넷이 없어도 쓸 수 있게 저장해 둡니다. 내용을 바꾸면 V 숫자를 올리세요.
-const V = 'bangchuticon-53';
-const FILES = ['./', 'manifest.webmanifest', 'jua-ko.woff2', 'jua-en.woff2', 'icon-180.png', 'icon-192.png', 'pack.bin?v=53', 'pack2.bin?v=53', 'pack3.bin?v=53', 'pack4.bin?v=53'];
+const V = 'bangchuticon-54';
+const FILES = ['./', 'manifest.webmanifest', 'jua-ko.woff2', 'jua-en.woff2', 'icon-180.png', 'icon-192.png', 'pack.bin?v=54', 'pack2.bin?v=54', 'pack3.bin?v=54', 'pack4.bin?v=54'];
 self.addEventListener('install', e => e.waitUntil(
   caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
